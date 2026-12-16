@@ -75,8 +75,13 @@ jobs:
 
   ios:
     name: iPhone (.ipa chưa ký)
+    # Chạy sau khi bản Android đã phát hành: máy Mac của GitHub hay phải xếp hàng,
+    # nên link tải .apk có trước, file .ipa được gắn thêm vào cùng bản phát hành khi build xong.
+    needs: release
     runs-on: macos-latest
     timeout-minutes: 60
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: app
@@ -117,6 +122,15 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
           zip -qry "$GITHUB_WORKSPACE/TraPhapLuat-${{ github.run_number }}-unsigned.ipa" Payload
 
+      - name: Gắn file .ipa vào bản phát hành
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "v1.0.${{ github.run_number }}" \
+            "$GITHUB_WORKSPACE/TraPhapLuat-${{ github.run_number }}-unsigned.ipa" \
+            --repo "${{ github.repository }}" --clobber
+
       - uses: actions/upload-artifact@v7
         with:
           name: tra-phap-luat-ios
@@ -126,7 +140,7 @@ jobs:
 
   release:
     name: Phát hành link tải
-    needs: [android, ios]
+    needs: android
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -134,19 +148,19 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
+          name: tra-phap-luat-android
           path: dist
-          merge-multiple: true
 
-      - name: Tạo bản phát hành có file .apk và .ipa
+      - name: Tạo bản phát hành có file .apk
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v1.0.${{ github.run_number }}" dist/* \
+          gh release create "v1.0.${{ github.run_number }}" dist/*.apk \
             --repo "${{ github.repository }}" \
             --title "Tra Pháp Luật 1.0.${{ github.run_number }}" \
             --notes "App Tra Pháp Luật chạy offline (34 văn bản, trích nguyên văn).
 
           - Android: tải file .apk ngay trên điện thoại rồi mở để cài (cho phép cài từ nguồn ngoài nếu máy hỏi).
-          - iPhone: file .ipa chưa ký, cài bằng Sideloadly hoặc AltStore với Apple ID của bạn (Apple ID miễn phí: cài lại sau 7 ngày).
+          - iPhone: file .ipa chưa ký (được gắn thêm khi build iPhone xong), cài bằng Sideloadly hoặc AltStore với Apple ID của bạn (Apple ID miễn phí: cài lại sau 7 ngày).
 
           Dựng từ commit ${{ github.sha }}."
