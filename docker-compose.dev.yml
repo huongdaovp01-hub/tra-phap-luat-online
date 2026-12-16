@@ -1,0 +1,19 @@
+# Chế độ XEM TRƯỚC + SỬA TRỰC TIẾP (dùng kèm docker-compose.yml):
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# - Lần chạy đầu tự nạp 34 văn bản từ db_backup/ (không cần Python hay psql trên máy).
+# - Mã backend/app và giao diện backend/web được gắn thẳng từ thư mục dự án:
+#   sửa .py -> API tự khởi động lại; sửa .html/.js/.css -> chỉ cần tải lại trang.
+services:
+  db:
+    volumes:
+      # Chạy sau 01_schema.sql. Bản sao lưu có lệnh DROP ... IF EXISTS nên nạp đè an toàn.
+      - ./db_backup/phapluat_34_laws.sql.gz:/docker-entrypoint-initdb.d/02_data.sql.gz:ro
+
+  api:
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/app"]
+    environment:
+      # Docker Desktop trên Windows không chuyển sự kiện đổi tệp vào container -> dò thay đổi định kỳ.
+      WATCHFILES_FORCE_POLLING: "true"
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./backend/web:/app/web:ro

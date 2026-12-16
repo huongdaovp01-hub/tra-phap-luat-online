@@ -1,0 +1,25 @@
+/* Chỉ dùng trong app Android/iOS (Capacitor): luôn tràn màn hình, chừa chỗ cho tai thỏ và thanh điều hướng của máy.
+   Capacitor 8 (insetsHandling "css") đặt --safe-area-inset-*; iOS dùng env(safe-area-inset-*). */
+:root {
+  --sa-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --sa-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --sa-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  --sa-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+}
+
+html, body { height: 100%; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+body { background: var(--surface); }
+
+/* Bỏ khung điện thoại giả lập ở mọi cỡ màn hình (kể cả máy tính bảng) */
+.stage { padding: 0; gap: 0; background: var(--bg); height: 100%; }
+.stage-bar, .ios-status-bar, .home-indicator-row { display: none !important; }
+.phone-shell {
+  width: 100%; max-width: 760px; max-height: none; height: 100%;
+  border: 0; border-radius: 0; box-shadow: none;
+  padding-left: var(--sa-left); padding-right: var(--sa-right);
+}
+
+/* Thanh đầu trắng kéo lên sau thanh trạng thái; thanh tab chừa thanh vuốt của máy */
+.app-header { padding-top: calc(10px + var(--sa-top)); }
+.tabbar { margin-bottom: calc(8px + var(--sa-bottom)); }
+.sheet-card { padding-bottom: var(--sa-bottom); }

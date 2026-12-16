@@ -1,0 +1,4 @@
+node_modules/
+# Dự án gốc Android/iOS do `npx cap add` tạo ra trong lúc build (GitHub Actions); không lưu vào git
+android/
+ios/

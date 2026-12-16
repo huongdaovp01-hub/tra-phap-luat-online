@@ -1,0 +1,41 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: phapluat
+      # Đặt POSTGRES_PASSWORD trong .env khi chạy trên máy chủ thật (mặc định chỉ dùng cho máy cá nhân).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-phapluat}
+      POSTGRES_DB: phapluat
+    ports:
+      # Chỉ mở cho chính máy này. Docker bỏ qua tường lửa ufw, nên "5432:5432" sẽ phơi CSDL ra Internet trên VPS.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Lưu ý: schema.sql chỉ chạy MỘT LẦN khi volume còn trống. Sửa schema sau đó phải tự chạy lại
+      # (psql -f backend/db/schema.sql) hoặc xóa volume: docker compose down -v
+      - ./backend/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U phapluat -d phapluat"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://phapluat:${POSTGRES_PASSWORD:-phapluat}@db:5432/phapluat
+    ports:
+      # Mặc định chỉ mở cho máy này; đặt reverse proxy HTTPS (nginx/Caddy) phía trước khi phát hành
+      # (app bản release chỉ gọi được HTTPS). Thử bằng điện thoại thật trong mạng LAN: API_BIND=0.0.0.0
+      - "${API_BIND:-127.0.0.1}:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

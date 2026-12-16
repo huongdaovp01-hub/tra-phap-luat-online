@@ -1,0 +1,20 @@
+{
+  "name": "tra-phap-luat-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App Tra Pháp Luật (Android & iOS) chạy offline, đóng gói giao diện web bằng Capacitor",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sync": "cap sync",
+    "assets": "capacitor-assets generate --iconBackgroundColor '#D42A1F' --iconBackgroundColorDark '#D42A1F' --splashBackgroundColor '#F5F6FB' --splashBackgroundColorDark '#090D24'"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.7.1"
+  }
+}

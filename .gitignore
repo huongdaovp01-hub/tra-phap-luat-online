@@ -1,0 +1,48 @@
+# Python / Backend
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Pipeline raw downloads (re-downloadable from congbao.chinhphu.vn)
+pipeline/data/
+
+# Flutter / Android / iOS build artifacts
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.idea/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/ephemeral/
+# Tệp do Flutter tự sinh (chứa đường dẫn tuyệt đối của máy build)
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+*.iml
+# Khóa ký ứng dụng — TUYỆT ĐỐI không đưa lên git
+mobile/android/key.properties
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+# Tệp build phát hành
+*.apk
+*.aab
+*.ipa
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+*.log
