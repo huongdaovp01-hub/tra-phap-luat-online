@@ -29,6 +29,10 @@ Thư mục `app/` đóng gói giao diện web thành app thật bằng Capacitor
 GitHub Actions (`.github/workflows/build-app.yml`) tự build file `.apk` (Android) và `.ipa` (iPhone).
 Xem hướng dẫn tại `app/README.md`.
 
+### Cài lên iPhone
+- **Cách dễ nhất (web app, không hết hạn):** mở **https://huongdaovp01-hub.github.io/tra-phap-luat-online/** bằng **Safari**, bấm **Chia sẻ → Thêm vào MH chính**. Lần mở đầu cần mạng để lưu dữ liệu (~33 MB). Sau đó app tra cứu được cả khi không có mạng. Workflow `.github/workflows/web-app.yml` tự cập nhật bản web mỗi khi `app/www` thay đổi.
+- **File `.ipa`:** bản build là file **chưa ký**, nên 3uTools ghi "Jailbreak" và báo lỗi *Package verification failed*. Phải ký bằng Apple ID khi cài, ví dụ bằng **Sideloadly** trên Windows (xem `app/README.md`). Nếu dùng Apple ID miễn phí, app hết hạn sau 7 ngày và phải cài lại.
+
 ## Cấu trúc thư mục
 - `pipeline/` – Bộ tải văn bản từ Công báo (`congbao.py`), đọc `.docx`/`.doc`/PDF gốc (`convert.py`), tách Phần/Chương/Mục/Điều/Khoản/Điểm (`parser.py`), nạp CSDL (`ingest.py`), tạo embedding 768 chiều (`embed.py`).
 - `backend/` – API FastAPI (`app/main.py`), tìm kiếm lai FTS + pgvector (`app/retrieval.py`), khách gọi Gemini & OpenAI (`app/llm.py`), bộ kiểm chứng trích dẫn (`app/verifier.py`), bảo mật & giới hạn tần suất (`app/security.py`), schema SQL (`db/schema.sql`) và bộ kiểm thử (`tests/`).

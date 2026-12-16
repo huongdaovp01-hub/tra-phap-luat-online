@@ -16,6 +16,7 @@ on:
     branches: [main]
     paths:
       - "app/**"
+      - "!app/**/*.md"
       - ".github/workflows/build-app.yml"
 
 permissions:
