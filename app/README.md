@@ -5,11 +5,13 @@ App đóng gói nguyên giao diện Lam ngọc (`backend/web`) bằng **Capacito
 các quy định liên quan nhất (chưa có AI tóm tắt — phần đó cần máy chủ backend).
 
 ## Lấy file cài đặt (không cần cài gì trên máy)
-1. Đưa toàn bộ thư mục dự án lên một kho GitHub của bạn.
-2. Vào kho > tab **Actions** > **Build app Tra Pháp Luật** > **Run workflow**.
-3. Chờ khoảng 10–20 phút, mở lượt chạy, tải ở mục **Artifacts**:
-   - `tra-phap-luat-android` → file `.apk`.
-   - `tra-phap-luat-ios` → file `.ipa` chưa ký.
+Mỗi lần có thay đổi trong `app/` được đẩy lên nhánh `main`, GitHub tự build và tạo một bản phát hành ở mục
+**Releases** của kho (https://github.com/huongdaovp01-hub/tra-phap-luat-online/releases), có link tải trực tiếp:
+- `TraPhapLuat-<số>.apk` → Android (có ngay sau khoảng 3 phút).
+- `TraPhapLuat-<số>-unsigned.ipa` → iPhone (gắn thêm khi máy Mac của GitHub build xong; lúc GitHub đông có thể
+  phải chờ lâu hơn).
+
+Muốn build lại thủ công: tab **Actions** > **Build app Tra Pháp Luật** > **Run workflow**.
 
 ## Cài lên điện thoại
 - **Android:** chép file `.apk` vào máy (Zalo, USB, Google Drive) và mở nó. Lần đầu, máy sẽ hỏi cho phép
