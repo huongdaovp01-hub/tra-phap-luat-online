@@ -1,0 +1,19 @@
+/* Bản web cài lên màn hình chính: ô thông báo nhỏ phía trên thanh tab */
+.pwa-note {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(96px + var(--sa-bottom, 0px));
+  width: min(92vw, 420px); z-index: 1000;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px; border-radius: 14px;
+  background: #0B1033; color: #fff;
+  font: 500 13.5px/1.45 'Be Vietnam Pro', system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(11, 16, 51, .28);
+}
+.pwa-note[hidden] { display: none; }
+.pwa-note-text { flex: 1; }
+.pwa-note-text b { font-weight: 700; }
+.pwa-note-text svg { vertical-align: -2px; margin: 0 1px; }
+.pwa-note-close {
+  flex: none; width: 26px; height: 26px; margin: -3px -4px 0 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .14); color: #fff; font-size: 18px; line-height: 26px; cursor: pointer;
+}
