@@ -1,9 +1,11 @@
 # Build app Tra Pháp Luật (chạy offline) trên máy chủ của GitHub — không cần cài gì trên máy bạn.
 #
 # Cách dùng: GitHub > tab "Actions" > "Build app Tra Pháp Luật" > "Run workflow".
-# Xong (khoảng 10–20 phút), mở lượt chạy và tải ở mục "Artifacts":
-#   - tra-phap-luat-android : file .apk cài thẳng lên điện thoại Android
-#   - tra-phap-luat-ios     : file .ipa CHƯA KÝ, cài lên iPhone bằng Sideloadly/AltStore với Apple ID của bạn
+# Xong (khoảng 5–15 phút), mỗi lần build trên nhánh main tạo một bản phát hành ở mục "Releases"
+# của kho, có link tải trực tiếp (mở được ngay trên điện thoại):
+#   - TraPhapLuat-<số>.apk          : cài thẳng lên điện thoại Android
+#   - TraPhapLuat-<số>-unsigned.ipa : CHƯA KÝ, cài lên iPhone bằng Sideloadly/AltStore với Apple ID của bạn
+# File cũng có ở mục "Artifacts" của từng lượt chạy (giữ 30 ngày).
 #
 # Nội dung app lấy từ thư mục app/www (dựng bằng tools/offline_app/build_www.py).
 name: Build app Tra Pháp Luật
@@ -121,3 +123,30 @@ jobs:
           path: TraPhapLuat-${{ github.run_number }}-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
+
+  release:
+    name: Phát hành link tải
+    needs: [android, ios]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Tạo bản phát hành có file .apk và .ipa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" dist/* \
+            --repo "${{ github.repository }}" \
+            --title "Tra Pháp Luật 1.0.${{ github.run_number }}" \
+            --notes "App Tra Pháp Luật chạy offline (34 văn bản, trích nguyên văn).
+
+          - Android: tải file .apk ngay trên điện thoại rồi mở để cài (cho phép cài từ nguồn ngoài nếu máy hỏi).
+          - iPhone: file .ipa chưa ký, cài bằng Sideloadly hoặc AltStore với Apple ID của bạn (Apple ID miễn phí: cài lại sau 7 ngày).
+
+          Dựng từ commit ${{ github.sha }}."
